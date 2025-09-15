@@ -1,0 +1,27 @@
+class Expression:
+    # Constructor
+    def __init__(self, expression):
+        self.expression = expression
+        print(f"Constructor called: Expression '{self.expression}' is created.")
+
+    # Method to evaluate expression
+    def evaluate(self):
+        try:
+            return eval(self.expression)
+        except Exception as e:
+            return f"Error: {e}"
+
+    # Destructor
+    def __del__(self):
+        print(f"Destructor called: Expression '{self.expression}' is destroyed.")
+
+
+# Example usage
+if __name__ == "__main__":
+    expr1 = Expression("10 + 5 * 2")     # Constructor runs
+    print("Result:", expr1.evaluate())   # Evaluate expression
+
+    expr2 = Expression("20 / 4 + 3")     # Another object
+    print("Result:", expr2.evaluate())   
+
+    # Objects will be destroyed automatically at the end of program
